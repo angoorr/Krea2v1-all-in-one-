@@ -1,0 +1,71 @@
+name: Build and publish RunPod ComfyUI image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  docker:
+    runs-on: ${{ vars.BUILD_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python for validation
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate project inputs
+        run: |
+          python scripts/validate_project.py
+          bash -n start.sh
+          python -m pip install aiohttp safetensors numpy
+          python scripts/test_transfer.py
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Prepare image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/runpod-comfyui-krea2-lite
+          tags: |
+            type=raw,value=latest
+            type=sha,format=long
+
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          platforms: linux/amd64
+          outputs: type=image,push=true,compression=gzip,compression-level=9,force-compression=false
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=min,timeout=3m,ignore-error=true
+
+      - name: Record release digest and amd64 layers
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/runpod-comfyui-krea2-lite"
+          echo "$image@$DIGEST" >> "$GITHUB_STEP_SUMMARY"
+          docker buildx imagetools inspect --raw "$image@$DIGEST" > /tmp/index.json
+          arch=$(jq -er '.manifests[]|select(.platform.architecture=="amd64" and .platform.os=="linux")|.digest' /tmp/index.json)
+          docker buildx imagetools inspect --raw "$image@$arch" | jq '[.layers[].size] | {layers:length,compressed_bytes:add,largest:max}' >> "$GITHUB_STEP_SUMMARY"
