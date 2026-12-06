@@ -8,9 +8,17 @@ with sync_playwright() as p:
     browser=p.chromium.launch(args=['--no-sandbox','--disable-dev-shm-usage'])
     page=browser.new_page()
     page.goto('http://127.0.0.1:8188/')
-    page.wait_for_function("document.querySelector('canvas') !== null",timeout=120000)
+    # GraphCanvas publishes these globals after awaiting app.setup(), including
+    # extension and node registration. The DOM canvas appears earlier.
+    page.on("pageerror", lambda error: print(f"Editor page error: {error}", flush=True))
+    page.wait_for_function("""() => {
+      const app = window.app;
+      return !!window.graph && app?.rootGraph === window.graph
+        && typeof app.canvas?.setGraph === 'function'
+        && !!window.LiteGraph?.registered_node_types?.SaveImage;
+    }""", timeout=120000)
     result=page.evaluate("""async g=>{
-      const {app}=await import('/scripts/app.js');
+      const app=window.app;
       await app.loadGraphData(g);
       const missing=[];
       for(const graph of [g,...g.definitions.subgraphs]){
