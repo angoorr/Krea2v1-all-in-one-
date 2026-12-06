@@ -1,0 +1,108 @@
+{
+  "Main diffusion": [
+    [
+      "https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+      "206",
+      [
+        "bytes 0-0/13141730784"
+      ]
+    ]
+  ],
+  "Main VAE": [
+    [
+      "https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/vae/qwen_image_vae.safetensors",
+      "206",
+      [
+        "bytes 0-0/253806246"
+      ]
+    ]
+  ],
+  "Text encoder": [
+    [
+      "https://civitai.com/api/download/models/3070870?fileId=2949907",
+      "206",
+      [
+        "bytes 0-0/4831356160"
+      ]
+    ],
+    [
+      "https://civitai.red/api/download/models/3070870?fileId=2949907",
+      "206",
+      [
+        "bytes 0-0/4831356160"
+      ]
+    ]
+  ],
+  "Useful V5": [
+    [
+      "https://civitai.red/api/download/models/3431552?fileId=3327545",
+      "401",
+      []
+    ],
+    [
+      "https://civitai.com/api/download/models/3431552?fileId=3327545",
+      "401",
+      []
+    ]
+  ],
+  "Lenovo UltraReal": [
+    [
+      "https://civitai.com/api/download/models/3075606?fileId=2954661",
+      "206",
+      [
+        "bytes 0-0/114324736"
+      ]
+    ],
+    [
+      "https://civitai.red/api/download/models/3075606?fileId=2954661",
+      "206",
+      [
+        "bytes 0-0/114324736"
+      ]
+    ]
+  ],
+  "Candid Photography": [
+    [
+      "https://civitai.com/api/download/models/3481276?fileId=3387976",
+      "401",
+      []
+    ],
+    [
+      "https://civitai.red/api/download/models/3481276?fileId=3387976",
+      "401",
+      []
+    ]
+  ],
+  "Natural Photography": [
+    [
+      "https://civitai.com/api/download/models/3470538?fileId=3374662",
+      "206",
+      [
+        "bytes 0-0/234680592"
+      ]
+    ],
+    [
+      "https://civitai.red/api/download/models/3470538?fileId=3374662",
+      "206",
+      [
+        "bytes 0-0/234680592"
+      ]
+    ]
+  ],
+  "Natural Skin": [
+    [
+      "https://civitai.com/api/download/models/3474686?fileId=3379579",
+      "206",
+      [
+        "bytes 0-0/234681128"
+      ]
+    ],
+    [
+      "https://civitai.red/api/download/models/3474686?fileId=3379579",
+      "206",
+      [
+        "bytes 0-0/234681128"
+      ]
+    ]
+  ]
+}

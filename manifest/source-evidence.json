@@ -1,0 +1,139 @@
+[
+  {
+    "package": "ComfyUI-Krea2T-Enhancer",
+    "source_mentions": {
+      "ComfyUI-Krea2T-Enhancer": "ComfyUI-Krea2T-Enhancer-75a14cb93487d0fea7985f199717da46ab5cb53d/__init__.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "RES4LYF",
+    "source_mentions": {
+      "ClownsharKSampler_Beta": "RES4LYF-119679d8d8d26e6db52757e705488abb6399d7d4/beta/__init__.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "cg-use-everywhere",
+    "source_mentions": {
+      "Anything Everywhere": "use_everywhere.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "comfy-core",
+    "source_mentions": {
+      "UNETLoader": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "LoadImage": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "CLIPLoader": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "EmptyLatentImage": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "EmptyImage": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "SaveImage": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "ConditioningZeroOut": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "GetImageSize": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "VAEDecode": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "CLIPTextEncode": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "VAELoader": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/nodes.py",
+      "Note": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/execution.py",
+      "SeedNode": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_seed.py",
+      "ComfySwitchNode": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_logic.py",
+      "ComfyOrNode": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_logic.py",
+      "CustomCombo": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_logic.py",
+      "ImageRotate": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_images.py",
+      "RegexExtract": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_string.py",
+      "RegexReplace": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_string.py",
+      "TextGenerate": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_textgen.py",
+      "PrimitiveString": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_primitive.py",
+      "PrimitiveStringMultiline": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_primitive.py",
+      "PreviewAny": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_preview_any.py",
+      "ResizeImageMaskNode": "ComfyUI-6b747c0428c343e1417219641db93a4fb7cb69ae/comfy_extras/nodes_replacements.py"
+    },
+    "editor_package_only": [
+      "MarkdownNote"
+    ]
+  },
+  {
+    "package": "comfyui-custom-scripts",
+    "source_mentions": {
+      "MathExpression|pysssss": "py/math_expression.py",
+      "SystemNotification|pysssss": "py/system_notification.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "comfyui-easy-use",
+    "source_mentions": {
+      "easy globalSeed": "py/server.py",
+      "easy imageSize": "py/nodes/image.py",
+      "easy int": "py/nodes/logic.py",
+      "easy anythingIndexSwitch": "py/nodes/logic.py",
+      "easy string": "py/nodes/logic.py",
+      "easy showAnything": "py/nodes/logic.py",
+      "easy stringToIntList": "py/nodes/logic.py",
+      "easy indexAnything": "py/nodes/logic.py",
+      "easy float": "py/nodes/logic.py",
+      "easy simpleMath": "py/nodes/logic.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "comfyui-impact-pack",
+    "source_mentions": {
+      "ImpactIfNone": "__init__.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "comfyui-kjnodes",
+    "source_mentions": {
+      "JoinStrings": "__init__.py",
+      "WidgetToString": "__init__.py",
+      "GetNode": "web/js/contextmenu.js",
+      "SetNode": "web/js/contextmenu.js"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "comfyui-resolution-master",
+    "source_mentions": {
+      "ResolutionMaster": "__init__.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "comfyui_layerstyle",
+    "source_mentions": {
+      "LayerFilter: AddGrain": "py/add_grain.py",
+      "LayerColor: Brightness & Contrast": "py/color_correct_brightness_and_contrast.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "crt-nodes",
+    "source_mentions": {
+      "FancyTimerNode": "__init__.py"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "rgthree-comfy",
+    "source_mentions": {
+      "Seed (rgthree)": "__init__.py",
+      "Any Switch (rgthree)": "py/utils.py",
+      "Power Lora Loader (rgthree)": "py/utils.py",
+      "Image Comparer (rgthree)": "py/image_comparer.py",
+      "Label (rgthree)": "web/comfyui/label.js",
+      "Bookmark (rgthree)": "web/comfyui/config.js",
+      "Fast Groups Bypasser (rgthree)": "web/comfyui/constants.js"
+    },
+    "editor_package_only": []
+  },
+  {
+    "package": "was-ns",
+    "source_mentions": {
+      "Image Lucy Sharpen": "WAS_Node_Suite.py",
+      "Seed": "WAS_Node_Suite.py"
+    },
+    "editor_package_only": []
+  }
+]

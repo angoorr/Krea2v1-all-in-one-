@@ -1,0 +1,118 @@
+[
+  {
+    "destination": "diffusion_models/Krea2/krea2_turbo_fp8_scaled.safetensors",
+    "urls": [
+      "https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/diffusion_models/krea2_turbo_fp8_scaled.safetensors"
+    ],
+    "bytes": 13141730784,
+    "sha256": "eb4dd8c612cfd10f64f25b057e6e6bbcb5737c94a7372177e456dbf7579502f1",
+    "node": 2,
+    "label": "Main diffusion",
+    "evidence": "Comfy-Org/Krea-2 LFS SHA-256 and byte count",
+    "trained_words": []
+  },
+  {
+    "destination": "vae/qwen_image_vae.safetensors",
+    "urls": [
+      "https://huggingface.co/Comfy-Org/Krea-2/resolve/588feaf955b08b9ac4723eeb751752ab045dba71/vae/qwen_image_vae.safetensors"
+    ],
+    "bytes": 253806246,
+    "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+    "node": 5,
+    "label": "Main VAE",
+    "evidence": "Comfy-Org/Krea-2 LFS SHA-256 and byte count",
+    "trained_words": []
+  },
+  {
+    "destination": "text_encoders/Qwen3VL4B/qwen3vl-4b-abliterated_fp8_e4m3fn.safetensors",
+    "urls": [
+      "https://civitai.com/api/download/models/3070870?fileId=2949907",
+      "https://civitai.red/api/download/models/3070870?fileId=2949907"
+    ],
+    "bytes": 4831356160,
+    "sha256": "1cc1120f54f04736e4dee3b8b22744637332cb34e645a1e4c51196191861ae9d",
+    "node": 6,
+    "label": "Text encoder",
+    "evidence": "Civitai 2731465 / version 3070870 / file 2949907, FP8 E4M3FN",
+    "trained_words": []
+  },
+  {
+    "destination": "loras/LoRA_3327545.safetensors",
+    "urls": [
+      "https://civitai.red/api/download/models/3431552?fileId=3327545",
+      "https://civitai.com/api/download/models/3431552?fileId=3327545"
+    ],
+    "bytes": 457111960,
+    "sha256": "e947ebc07ee627796196b6dc551326c387ca81af173a5df72a789f135cd21f0b",
+    "node": 21,
+    "label": "Useful V5",
+    "evidence": "Civitai 3431552 / 3327545 · Krea 2 NSFW V5 · Krea 2",
+    "trained_words": []
+  },
+  {
+    "destination": "loras/lenovo_krea2.safetensors",
+    "urls": [
+      "https://civitai.com/api/download/models/3075606?fileId=2954661",
+      "https://civitai.red/api/download/models/3075606?fileId=2954661"
+    ],
+    "bytes": 114324736,
+    "sha256": "6967840059e54d0ca6771ae00acdc5979266f761175a8c9380f23f1a3723e9a2",
+    "node": 21,
+    "label": "Lenovo UltraReal",
+    "evidence": "Civitai 3075606 / 2954661 · Lenovo UltraReal · Krea 2",
+    "trained_words": []
+  },
+  {
+    "destination": "loras/SEEDRAAI-UNPOSED-KREA2TURBO-v1.0.safetensors",
+    "urls": [
+      "https://civitai.com/api/download/models/3481276?fileId=3387976",
+      "https://civitai.red/api/download/models/3481276?fileId=3387976"
+    ],
+    "bytes": 234680592,
+    "sha256": "4aa7f3ad282c94d71908277f51e7b414428a7e35dda4560e5f9a1e37b21a2cfb",
+    "node": 21,
+    "label": "Candid Photography",
+    "evidence": "Civitai 3481276 / 3387976 · SEEDRAAI UNPOSED - Candid Photography for Krea 2 Turbo · Krea 2 Turbo",
+    "trained_words": []
+  },
+  {
+    "destination": "loras/SeedraAI REAL - Natural Photography V2.safetensors",
+    "urls": [
+      "https://civitai.com/api/download/models/3470538?fileId=3374662",
+      "https://civitai.red/api/download/models/3470538?fileId=3374662"
+    ],
+    "bytes": 234680592,
+    "sha256": "f61fa298275bd6ea0742f0b958bc80e88b30bc7a35c3c075dc22eb6f014f1791",
+    "node": 21,
+    "label": "Natural Photography",
+    "evidence": "Civitai 3470538 / 3374662 · SEEDRAAI REAL — Natural Photography | Krea 2 Turbo · Krea 2 Turbo",
+    "trained_words": []
+  },
+  {
+    "destination": "loras/seedra_skin_krea2.safetensors",
+    "urls": [
+      "https://civitai.com/api/download/models/3474686?fileId=3379579",
+      "https://civitai.red/api/download/models/3474686?fileId=3379579"
+    ],
+    "bytes": 234681128,
+    "sha256": "7b92453fca4434397f69e53ff5ade42da43f8127fc503a9cf842b4bbd6ed9e4c",
+    "node": 21,
+    "label": "Natural Skin",
+    "evidence": "Civitai 3474686 / 3379579 · Real Skin | Pores, Freckles, Uneven Tone | Krea 2 by SeedraAI · Krea 2",
+    "trained_words": [
+      "r3alsk1n"
+    ]
+  },
+  {
+    "destination": "upscale_models/RealESRGAN_x4plus.safetensors",
+    "urls": [
+      "https://huggingface.co/Comfy-Org/Real-ESRGAN_repackaged/resolve/5fd49b7b278836f48af63ecd314d0f98ab336105/RealESRGAN_x4plus.safetensors"
+    ],
+    "bytes": 66857836,
+    "sha256": "37f9a931c215f040aa6d50f711f2cb115f713c46df1d0d6469a8bd7bfe9a60bb",
+    "node": 187,
+    "label": "Real-ESRGAN x4plus",
+    "evidence": "Comfy-Org LFS metadata",
+    "trained_words": []
+  }
+]

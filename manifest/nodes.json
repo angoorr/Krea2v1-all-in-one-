@@ -1,0 +1,1862 @@
+[
+  {
+    "graph": "Canvas",
+    "id": 1,
+    "type": "Anything Everywhere",
+    "kind": "backend",
+    "package": "cg-use-everywhere",
+    "recorded": "7.8.0",
+    "bypassed": false,
+    "inputs": [
+      "anything",
+      "anything11"
+    ],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 3,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "MODEL"
+    ],
+    "outputs": [
+      "MODEL"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 7,
+    "type": "Anything Everywhere",
+    "kind": "backend",
+    "package": "cg-use-everywhere",
+    "recorded": "7.8.0",
+    "bypassed": false,
+    "inputs": [
+      "anything",
+      "anything11"
+    ],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 10,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 11,
+    "type": "EmptyLatentImage",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.25.0",
+    "bypassed": false,
+    "inputs": [
+      "width",
+      "height"
+    ],
+    "outputs": [
+      "LATENT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 12,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "LATENT"
+    ],
+    "outputs": [
+      "LATENT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 15,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 16,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 19,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "MODEL"
+    ],
+    "outputs": [
+      "MODEL"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 20,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "MODEL"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 9,
+    "type": "Any Switch (rgthree)",
+    "kind": "backend",
+    "package": "rgthree-comfy",
+    "recorded": "1.0.2606200020",
+    "bypassed": false,
+    "inputs": [
+      "any_01",
+      "any_02",
+      "any_03",
+      "any_04",
+      "any_05"
+    ],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 8,
+    "type": "Any Switch (rgthree)",
+    "kind": "backend",
+    "package": "rgthree-comfy",
+    "recorded": "1.0.2606200020",
+    "bypassed": false,
+    "inputs": [
+      "any_01",
+      "any_02",
+      "any_03",
+      "any_04",
+      "any_05"
+    ],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 35,
+    "type": "easy string",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": true,
+    "inputs": [],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 36,
+    "type": "ResizeImageMaskNode",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": true,
+    "inputs": [
+      "input"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 42,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": true,
+    "inputs": [
+      "STRING"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 37,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "STRING"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 38,
+    "type": "easy string",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": true,
+    "inputs": [],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 41,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 57,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 58,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "MODEL"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 76,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 78,
+    "type": "SeedNode",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 79,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "CONDITIONING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 80,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "MODEL"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 82,
+    "type": "LayerFilter: AddGrain",
+    "kind": "backend",
+    "package": "comfyui_layerstyle",
+    "recorded": "4b273d4f08ea28b0743ababab70ae2e6d93be194",
+    "bypassed": true,
+    "inputs": [
+      "image"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 83,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "IMAGE"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 85,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 90,
+    "type": "LayerColor: Brightness & Contrast",
+    "kind": "backend",
+    "package": "comfyui_layerstyle",
+    "recorded": "2.0.37",
+    "bypassed": true,
+    "inputs": [
+      "image"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 91,
+    "type": "Image Lucy Sharpen",
+    "kind": "backend",
+    "package": "was-ns",
+    "recorded": "3.0.1",
+    "bypassed": true,
+    "inputs": [
+      "images"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 77,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "LATENT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 73,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "CONDITIONING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 93,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 96,
+    "type": "Any Switch (rgthree)",
+    "kind": "backend",
+    "package": "rgthree-comfy",
+    "recorded": "1.0.2606200020",
+    "bypassed": false,
+    "inputs": [
+      "any_01",
+      "any_02",
+      "any_03",
+      "any_04",
+      "any_05"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 120,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "FLOAT"
+    ],
+    "outputs": [
+      "FLOAT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 122,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "FLOAT"
+    ],
+    "outputs": [
+      "FLOAT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 123,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "STRING"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 64,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "IMAGE"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 124,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "STRING"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 112,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "INT"
+    ],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 65,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "LATENT"
+    ],
+    "outputs": [
+      "LATENT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 60,
+    "type": "SeedNode",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 61,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 59,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "LATENT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 62,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "CONDITIONING"
+    ],
+    "outputs": [
+      "CONDITIONING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 66,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "CONDITIONING"
+    ],
+    "outputs": [
+      "CONDITIONING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 72,
+    "type": "MarkdownNote",
+    "kind": "frontend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 158,
+    "type": "SaveImage",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [
+      "images"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 86,
+    "type": "GetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 84,
+    "type": "SetNode",
+    "kind": "frontend",
+    "package": "comfyui-kjnodes",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "IMAGE"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 2,
+    "type": "UNETLoader",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.25.0",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "MODEL"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 6,
+    "type": "CLIPLoader",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.25.0",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "CLIP"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 5,
+    "type": "VAELoader",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.25.0",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "VAE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 163,
+    "type": "Bookmark (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 164,
+    "type": "Bookmark (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 165,
+    "type": "Bookmark (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 166,
+    "type": "Note",
+    "kind": "frontend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 167,
+    "type": "Bookmark (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 168,
+    "type": "Bookmark (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 169,
+    "type": "Bookmark (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 171,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 172,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 174,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 176,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 94,
+    "type": "Image Comparer (rgthree)",
+    "kind": "backend",
+    "package": "rgthree-comfy",
+    "recorded": "1.0.2512112053",
+    "bypassed": false,
+    "inputs": [
+      "image_a",
+      "image_b"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 180,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 182,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 184,
+    "type": "Bookmark (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 75,
+    "type": "easy imageSize",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": false,
+    "inputs": [
+      "image"
+    ],
+    "outputs": [
+      "INT",
+      "INT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 159,
+    "type": "Note",
+    "kind": "frontend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 74,
+    "type": "SystemNotification|pysssss",
+    "kind": "backend",
+    "package": "comfyui-custom-scripts",
+    "recorded": "1.2.5",
+    "bypassed": false,
+    "inputs": [
+      "any"
+    ],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 92,
+    "type": "Image Comparer (rgthree)",
+    "kind": "backend",
+    "package": "rgthree-comfy",
+    "recorded": "1.0.2512112053",
+    "bypassed": false,
+    "inputs": [
+      "image_a",
+      "image_b"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 18,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 161,
+    "type": "MarkdownNote",
+    "kind": "frontend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 185,
+    "type": "Label (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 162,
+    "type": "MarkdownNote",
+    "kind": "frontend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 87,
+    "type": "FancyTimerNode",
+    "kind": "backend",
+    "package": "crt-nodes",
+    "recorded": "2.5.3",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 17,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 13,
+    "type": "ResolutionMaster",
+    "kind": "backend",
+    "package": "comfyui-resolution-master",
+    "recorded": "1.6.0",
+    "bypassed": false,
+    "inputs": [
+      "input_image"
+    ],
+    "outputs": [
+      "INT",
+      "INT",
+      "FLOAT",
+      "INT",
+      "LATENT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 109,
+    "type": "8c980f6a-59bb-4a15-95bc-352a486d4c2b",
+    "kind": "subgraph",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [
+      "vae",
+      "model",
+      "positive",
+      "negative",
+      "latent_image",
+      "seed"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 89,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 47,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 88,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 95,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 45,
+    "type": "PreviewAny",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.25.0",
+    "bypassed": false,
+    "inputs": [
+      "source"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 21,
+    "type": "Power Lora Loader (rgthree)",
+    "kind": "backend",
+    "package": "rgthree-comfy",
+    "recorded": "1.0.2606200020",
+    "bypassed": false,
+    "inputs": [
+      "model",
+      "clip"
+    ],
+    "outputs": [
+      "MODEL",
+      "CLIP"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 56,
+    "type": "fe965eb7-2c71-4e8d-a105-4fdfa63d0336",
+    "kind": "subgraph",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [
+      "any_input",
+      "any_input_1",
+      "string2",
+      "clip",
+      "image"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 127,
+    "type": "cff27ed2-98c9-40c2-96d6-684cb6a56ffd",
+    "kind": "subgraph",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [
+      "clip",
+      "text",
+      "model",
+      "latent_image",
+      "seed",
+      "vae"
+    ],
+    "outputs": [
+      "CONDITIONING",
+      "CONDITIONING",
+      "LATENT",
+      "INT",
+      "FLOAT",
+      "FLOAT",
+      "IMAGE",
+      "STRING",
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 34,
+    "type": "1464c9c8-1dba-47d4-877c-06d133855a16",
+    "kind": "subgraph",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": true,
+    "inputs": [],
+    "outputs": [
+      "INT",
+      "INT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 44,
+    "type": "LoadImage",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": true,
+    "inputs": [],
+    "outputs": [
+      "IMAGE",
+      "MASK"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 46,
+    "type": "PrimitiveStringMultiline",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 43,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 63,
+    "type": "easy globalSeed",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "Canvas",
+    "id": 14,
+    "type": "Fast Groups Bypasser (rgthree)",
+    "kind": "frontend",
+    "package": "rgthree-comfy",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 4,
+    "type": "ComfyUI-Krea2T-Enhancer",
+    "kind": "backend",
+    "package": "ComfyUI-Krea2T-Enhancer",
+    "recorded": "75a14cb93487d0fea7985f199717da46ab5cb53d",
+    "bypassed": false,
+    "inputs": [
+      "model"
+    ],
+    "outputs": [
+      "MODEL"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 22,
+    "type": "easy indexAnything",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": true,
+    "inputs": [
+      "any",
+      "index"
+    ],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 23,
+    "type": "easy indexAnything",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": true,
+    "inputs": [
+      "any",
+      "index"
+    ],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 24,
+    "type": "EmptyImage",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.17.0",
+    "bypassed": true,
+    "inputs": [
+      "width",
+      "height"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 25,
+    "type": "Note",
+    "kind": "frontend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": true,
+    "inputs": [],
+    "outputs": []
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 26,
+    "type": "easy stringToIntList",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": true,
+    "inputs": [],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 27,
+    "type": "easy stringToIntList",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": true,
+    "inputs": [],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 28,
+    "type": "ImageRotate",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.17.0",
+    "bypassed": true,
+    "inputs": [
+      "image"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 29,
+    "type": "easy anythingIndexSwitch",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": true,
+    "inputs": [
+      "value0",
+      "value1",
+      "index",
+      "value2"
+    ],
+    "outputs": [
+      "*"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 30,
+    "type": "CustomCombo",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.17.0",
+    "bypassed": true,
+    "inputs": [
+      "choice"
+    ],
+    "outputs": [
+      "STRING",
+      "INT"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 31,
+    "type": "CustomCombo",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.17.0",
+    "bypassed": true,
+    "inputs": [
+      "choice"
+    ],
+    "outputs": [
+      "STRING",
+      "INT"
+    ]
+  },
+  {
+    "graph": "New Subgraph #34",
+    "id": 33,
+    "type": "GetImageSize",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": true,
+    "inputs": [
+      "image"
+    ],
+    "outputs": [
+      "INT",
+      "INT",
+      "INT"
+    ]
+  },
+  {
+    "graph": "Prompt processor #56",
+    "id": 48,
+    "type": "ImpactIfNone",
+    "kind": "backend",
+    "package": "comfyui-impact-pack",
+    "recorded": "8.28.3",
+    "bypassed": false,
+    "inputs": [
+      "signal",
+      "any_input"
+    ],
+    "outputs": [
+      "*",
+      "BOOLEAN"
+    ]
+  },
+  {
+    "graph": "Prompt processor #56",
+    "id": 49,
+    "type": "ImpactIfNone",
+    "kind": "backend",
+    "package": "comfyui-impact-pack",
+    "recorded": "8.28.3",
+    "bypassed": false,
+    "inputs": [
+      "signal",
+      "any_input"
+    ],
+    "outputs": [
+      "*",
+      "BOOLEAN"
+    ]
+  },
+  {
+    "graph": "Prompt processor #56",
+    "id": 50,
+    "type": "ComfyOrNode",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [
+      "values.value0",
+      "values.value1",
+      "values.value2"
+    ],
+    "outputs": [
+      "BOOLEAN"
+    ]
+  },
+  {
+    "graph": "Prompt processor #56",
+    "id": 53,
+    "type": "Seed (rgthree)",
+    "kind": "backend",
+    "package": "rgthree-comfy",
+    "recorded": "1.0.2606200020",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "Prompt processor #56",
+    "id": 54,
+    "type": "ComfySwitchNode",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [
+      "on_false",
+      "on_true",
+      "switch"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Prompt processor #56",
+    "id": 55,
+    "type": "TextGenerate",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [
+      "clip",
+      "image",
+      "video",
+      "audio",
+      "prompt",
+      "sampling_mode.seed"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Prompt processor #56",
+    "id": 51,
+    "type": "PrimitiveStringMultiline",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.26.0",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "Prompt processor #56",
+    "id": 52,
+    "type": "JoinStrings",
+    "kind": "backend",
+    "package": "comfyui-kjnodes",
+    "recorded": "1.3.9",
+    "bypassed": false,
+    "inputs": [
+      "string1",
+      "string2"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #109",
+    "id": 97,
+    "type": "easy simpleMath",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": false,
+    "inputs": [
+      "a",
+      "b",
+      "c"
+    ],
+    "outputs": [
+      "INT",
+      "FLOAT",
+      "BOOLEAN"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #109",
+    "id": 99,
+    "type": "VAEDecode",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.18.5",
+    "bypassed": false,
+    "inputs": [
+      "samples",
+      "vae"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #109",
+    "id": 98,
+    "type": "easy float",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": false,
+    "inputs": [
+      "value"
+    ],
+    "outputs": [
+      "FLOAT"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #109",
+    "id": 100,
+    "type": "ClownsharKSampler_Beta",
+    "kind": "backend",
+    "package": "RES4LYF",
+    "recorded": "119679d8d8d26e6db52757e705488abb6399d7d4",
+    "bypassed": false,
+    "inputs": [
+      "model",
+      "positive",
+      "negative",
+      "latent_image",
+      "sigmas",
+      "guides",
+      "options",
+      "steps_to_run",
+      "denoise",
+      "seed"
+    ],
+    "outputs": [
+      "LATENT",
+      "LATENT",
+      "OPTIONS"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 114,
+    "type": "ConditioningZeroOut",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.25.0",
+    "bypassed": false,
+    "inputs": [
+      "conditioning"
+    ],
+    "outputs": [
+      "CONDITIONING"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 115,
+    "type": "CLIPTextEncode",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.25.0",
+    "bypassed": false,
+    "inputs": [
+      "clip",
+      "text"
+    ],
+    "outputs": [
+      "CONDITIONING"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 113,
+    "type": "VAEDecode",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": "0.25.0",
+    "bypassed": false,
+    "inputs": [
+      "samples",
+      "vae"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 119,
+    "type": "WidgetToString",
+    "kind": "backend",
+    "package": "comfyui-kjnodes",
+    "recorded": "1.4.7",
+    "bypassed": false,
+    "inputs": [
+      "any_input"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 118,
+    "type": "WidgetToString",
+    "kind": "backend",
+    "package": "comfyui-kjnodes",
+    "recorded": "1.4.7",
+    "bypassed": false,
+    "inputs": [
+      "any_input"
+    ],
+    "outputs": [
+      "STRING"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 125,
+    "type": "easy float",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": false,
+    "inputs": [
+      "value"
+    ],
+    "outputs": [
+      "FLOAT"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 117,
+    "type": "easy int",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": false,
+    "inputs": [
+      "value"
+    ],
+    "outputs": [
+      "INT"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 116,
+    "type": "ClownsharKSampler_Beta",
+    "kind": "backend",
+    "package": "RES4LYF",
+    "recorded": "119679d8d8d26e6db52757e705488abb6399d7d4",
+    "bypassed": false,
+    "inputs": [
+      "model",
+      "positive",
+      "negative",
+      "latent_image",
+      "sigmas",
+      "guides",
+      "options",
+      "steps",
+      "denoise",
+      "cfg",
+      "seed"
+    ],
+    "outputs": [
+      "LATENT",
+      "LATENT",
+      "OPTIONS"
+    ]
+  },
+  {
+    "graph": "ClownsharKSampler #127",
+    "id": 126,
+    "type": "easy float",
+    "kind": "backend",
+    "package": "comfyui-easy-use",
+    "recorded": "1.3.6",
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "FLOAT"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 187,
+    "type": "UpscaleModelLoader",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [],
+    "outputs": [
+      "UPSCALE_MODEL"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 188,
+    "type": "ImageUpscaleWithModel",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "upscale_model",
+      "image"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  },
+  {
+    "graph": "Canvas",
+    "id": 189,
+    "type": "ImageScaleBy",
+    "kind": "backend",
+    "package": "comfy-core",
+    "recorded": null,
+    "bypassed": false,
+    "inputs": [
+      "image"
+    ],
+    "outputs": [
+      "IMAGE"
+    ]
+  }
+]
