@@ -106,6 +106,24 @@ RUN python3 -m venv /opt/jupyter \
 COPY --from=package / /
 RUN bash -n /usr/local/bin/start.sh
 
+# Frontend 1.53.6 can receive extension-generated reactive data when opening a
+# workflow tab. Match the exact store and limit the JSON fallback to that copy.
+RUN python - <<'PY'
+from importlib.metadata import distribution
+from pathlib import Path
+import hashlib
+
+frontend = distribution("comfyui-frontend-package")
+assert frontend.version == "1.53.6", "Re-evaluate the workflow snapshot fix for this frontend"
+bundle = Path(frontend.locate_file("comfyui_frontend_package/static/assets/settingStore-DDHzGrHr.js"))
+data = bundle.read_bytes()
+assert hashlib.sha256(data).hexdigest() == "14eed5e3d1bd25f51ddce87d2df2f57c1afac71cd0aff3ce8a45d5df37aa8cff"
+old = b"ensureWorkflowId(structuredClone(t??Hd))"
+new = b"ensureWorkflowId((v=>{try{return structuredClone(v)}catch(err){if(err.name!=='DataCloneError')throw err;return JSON.parse(JSON.stringify(v))}})(t??Hd))"
+assert data.count(old) == 1
+bundle.write_bytes(data.replace(old, new))
+PY
+
 WORKDIR ${COMFYUI_ROOT}
 EXPOSE 8188 8888
 ENTRYPOINT ["/opt/venv/bin/python", "/usr/local/bin/start-services.py"]
