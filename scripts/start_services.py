@@ -92,6 +92,7 @@ def main():
             cwd=root, env=app_env, start_new_session=True,
         )
         started=time.monotonic()
+        models_verified = False
         ready = False
         next_check = 0.0
         pending_services={8188:'ComfyUI',8888:'JupyterLab'}
@@ -111,7 +112,12 @@ def main():
                     except (URLError,TimeoutError,OSError):pass
             for name, process in list(services.items()):
                 status = process.poll()
-                if name == "Model installer" and status == 0:
+                if name == "Model installer" and status is not None:
+                    models_verified = status == 0
+                    if not models_verified:
+                        print(f"WORKFLOW INCOMPLETE: installer exited {status}. JupyterLab and ComfyUI stay available. Check the FAILED asset log, correct the settings, then restart the container.", flush=True)
+                        del services[name]
+                        continue
                     print(f"All models verified at process +{time.monotonic()-started:.1f}s",flush=True)
                     del services[name]
                     continue
@@ -120,7 +126,7 @@ def main():
                     if status < 0:
                         return 128 - status
                     return status or 1
-            if "Model installer" not in services and not ready and time.monotonic() >= next_check:
+            if models_verified and not ready and time.monotonic() >= next_check:
                 next_check = time.monotonic() + 5
                 ready = services_ready(token)
                 if ready:

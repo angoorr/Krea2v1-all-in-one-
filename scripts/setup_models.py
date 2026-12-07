@@ -27,7 +27,7 @@ def log(msg):
 def headers_for(url):
     host = urlsplit(url).netloc
     key = {'huggingface.co':'HF_TOKEN','civitai.com':'CIVITAI_TOKEN','civitai.red':'CIVITAI_TOKEN'}.get(host)
-    token = os.environ.get(key, '') if key else ''
+    token = os.environ.get(key, '').strip() if key else ''
     return {'Authorization':'Bearer '+token} if token else {}
 
 @contextlib.asynccontextmanager
@@ -50,30 +50,56 @@ async def response(client, url, start, end):
             return
     raise OSError('redirect limit')
 
+class InstallIssue(ValueError):
+    """Operator-facing message containing no credentials or request URLs."""
+
+
 async def character(client):
     url=os.getenv('CHARACTER_LORA_URL','').strip()
     if not url:return
-    u=urlsplit(url)
+    try:
+        u=urlsplit(url)
+    except ValueError:
+        raise InstallIssue('CHARACTER_LORA_URL must be a valid HTTPS file URL') from None
     name=os.getenv('CHARACTER_LORA_FILENAME') or unquote(u.path.rsplit('/',1)[-1])
     if not re.fullmatch(r'[\w-][\w .-]{0,180}\.safetensors',name) or u.scheme!='https' or u.username or u.password:
-        raise ValueError('Invalid character URL or filename')
+        raise InstallIssue('Check CHARACTER_LORA_URL (plain HTTPS URL) and CHARACTER_LORA_FILENAME (plain .safetensors basename, or unset)')
     digest=os.getenv('CHARACTER_LORA_SHA256','').lower()
     size=None
     if u.netloc=='huggingface.co':
-        m=re.fullmatch(r'/([^/]+/[^/]+)/resolve/([^/]+)/(.+)',u.path)
-        if not m:raise ValueError('Expected Hugging Face /resolve/ link')
+        m=re.fullmatch(r'/([^/]+/[^/]+)/(?:resolve|blob)/([^/]+)/(.+)',u.path)
+        if not m:raise InstallIssue('Use an HF file URL containing /resolve/REVISION/filename.safetensors')
         repo,rev,path=m.groups()
-        api='https://huggingface.co/api/models/'+repo+'/revision/'+rev+'?blobs=true'
-        async with client.get(api,headers=headers_for(api),allow_redirects=False) as r:
-            if r.status!=200:raise ValueError(f'Character metadata HTTP {r.status}')
-            data=await r.json()
-        entry=next(f for f in data['siblings'] if f['rfilename']==unquote(path))
-        actual=entry['lfs']['sha256']
-        if digest and digest!=actual:raise ValueError('Character SHA conflicts with published identity')
+        token=os.environ.get('HF_TOKEN','').strip()
+        if token.startswith('{{'):
+            raise InstallIssue('HF_TOKEN is an unresolved RunPod secret reference')
+        # Read identity directly from the file endpoint when available. This also
+        # avoids requiring a repository-wide listing for a private file.
+        direct=f'https://huggingface.co/{repo}/resolve/{rev}/{path}'
+        commit=actual=None
+        async with client.head(direct,headers=headers_for(direct),allow_redirects=False) as r:
+            if r.status in (200,301,302,303,307,308):
+                commit=r.headers.get('X-Repo-Commit','')
+                actual=r.headers.get('X-Linked-Etag','').strip('"').lower()
+                total=r.headers.get('X-Linked-Size','')
+                size=int(total) if total.isdecimal() else None
+        if not (commit and re.fullmatch('[a-f0-9]{40}',commit) and actual and re.fullmatch('[a-f0-9]{64}',actual) and size):
+            api='https://huggingface.co/api/models/'+repo+'/revision/'+rev+'?blobs=true'
+            async with client.get(api,headers=headers_for(api),allow_redirects=False) as r:
+                if r.status!=200:
+                    hint='check the repo, revision and HF_TOKEN read permission' if r.status in (401,403,404) else 'check HF availability and the repository revision'
+                    raise InstallIssue(f'Character identity lookup HTTP {r.status}: {hint}')
+                data=await r.json()
+            entry=next((f for f in data.get('siblings',[]) if f.get('rfilename')==unquote(path)),None)
+            if not entry:raise InstallIssue('Character file path was not found at the requested HF revision')
+            actual=(entry.get('lfs') or {}).get('sha256','')
+            commit=data.get('sha','');size=entry.get('size')
+            if not (re.fullmatch('[a-f0-9]{40}',commit) and re.fullmatch('[a-f0-9]{64}',actual) and isinstance(size,int) and size>0):
+                raise InstallIssue('HF metadata did not provide the commit, file size and LFS SHA-256 needed for verification')
+        if digest and digest!=actual:raise InstallIssue('CHARACTER_LORA_SHA256 conflicts with the HF file digest')
         digest=actual
-        size=entry['size']
-        url=f"https://huggingface.co/{repo}/resolve/{data['sha']}/{path}"
-    if not re.fullmatch('[a-f0-9]{64}',digest):raise ValueError('Non-HF character requires trusted SHA-256')
+        url=f"https://huggingface.co/{repo}/resolve/{commit}/{path}"
+    if not re.fullmatch('[a-f0-9]{64}',digest):raise InstallIssue('A non-HF URL needs CHARACTER_LORA_SHA256; for HF use a huggingface.co file URL')
     return dict(destination='loras/character/'+name,bytes=size,sha256=digest,urls=[url])
 
 async def move_piece(client, a, target, start, end, index, sources, offsets):
@@ -204,12 +230,17 @@ async def main():
                 await install(client,a,root)
                 state.write_text(json.dumps(a['destination']))
             else:state.unlink(missing_ok=True)
+        async def observed(label,job):
+            try:
+                await job
+                return True
+            except Exception as exc:
+                reason=str(exc) if isinstance(exc,InstallIssue) else type(exc).__name__
+                log(f'FAILED {label}: {reason}. See preceding transfer diagnostics.')
+                return False
         async with asyncio.timeout(timeout):
-            results=await asyncio.gather(*(install(client,a,root) for a in assets),extra(),return_exceptions=True)
-            for label,result in zip([a['destination'] for a in assets]+['character'],results):
-                if isinstance(result,BaseException):
-                    log(f'FAILED {label}: {type(result).__name__}; retained staged data. Check the range/source and integrity logs.')
-            if any(isinstance(r,BaseException) for r in results):raise SystemExit('Model installation incomplete')
+            results=await asyncio.gather(*(observed(a['destination'],install(client,a,root)) for a in assets),observed('character',extra()))
+        if not all(results):raise SystemExit('Model installation incomplete')
     log('All configured weights verified')
 if __name__=='__main__':asyncio.run(main())
 

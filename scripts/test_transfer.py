@@ -118,5 +118,66 @@ class Transfers(unittest.IsolatedAsyncioTestCase):
             self.assertIn('d'*40,a['urls'][0]);self.assertEqual(m.pieces(a['bytes']),2)
             self.assertFalse(m.headers_for('https://cdn.example.test'))
             self.assertEqual(fake.get.call_args.kwargs['headers']['Authorization'],'Bearer fixture')
+class StartupRecovery(unittest.IsolatedAsyncioTestCase):
+    async def test_disabled_character(self):
+        from unittest.mock import MagicMock
+        client=MagicMock()
+        with patch.dict('os.environ',{},clear=True):
+            self.assertIsNone(await m.character(client))
+        client.head.assert_not_called()
+        client.get.assert_not_called()
+
+    async def test_private_character_direct_identity(self):
+        from unittest.mock import MagicMock
+        client=MagicMock()
+        head=client.head.return_value.__aenter__.return_value
+        head.status=302
+        head.headers={'X-Repo-Commit':'1'*40,'X-Linked-Etag':'"'+('e'*64)+'"','X-Linked-Size':'457000000'}
+        with patch.dict('os.environ',{'HF_TOKEN':' fixture ','CHARACTER_LORA_URL':'https://huggingface.co/a/b/blob/main/private.safetensors'},clear=True):
+            asset=await m.character(client)
+        self.assertEqual(asset['bytes'],457000000)
+        self.assertEqual(asset['urls'],['https://huggingface.co/a/b/resolve/'+('1'*40)+'/private.safetensors'])
+        self.assertEqual(client.head.call_args.kwargs['headers'],{'Authorization':'Bearer fixture'})
+        self.assertFalse(client.head.call_args.kwargs['allow_redirects'])
+        client.get.assert_not_called()
+
+    async def test_denied_character_diagnostic(self):
+        from unittest.mock import MagicMock
+        client=MagicMock()
+        client.head.return_value.__aenter__.return_value.status=401
+        client.get.return_value.__aenter__.return_value.status=401
+        with patch.dict('os.environ',{'CHARACTER_LORA_URL':'https://huggingface.co/a/b/resolve/main/private.safetensors?secret=fixture'},clear=True):
+            with self.assertRaisesRegex(m.InstallIssue,'identity lookup HTTP 401') as raised:
+                await m.character(client)
+        self.assertNotIn('fixture',str(raised.exception))
+
+    def test_supervisor_after_install(self):
+        import start_services as supervisor
+        import signal
+        from unittest.mock import Mock
+        for installer_status in (0,1):
+            with self.subTest(status=installer_status),tempfile.TemporaryDirectory() as root,contextlib.ExitStack() as stack:
+                lab,installer,comfy=Mock(),Mock(),Mock()
+                lab.poll.return_value=None
+                installer.poll.return_value=installer_status
+                # Two more monitoring iterations after installation finishes.
+                # A later UI crash must still propagate its real exit status.
+                comfy.poll.side_effect=[None,None,7]
+                stack.enter_context(patch.dict('os.environ',{'COMFYUI_ROOT':root,'JUPYTER_PASSWORD':'fixture'},clear=True))
+                stack.enter_context(patch.object(supervisor.subprocess,'Popen',side_effect=[lab,installer,comfy]))
+                stack.enter_context(patch.object(supervisor.signal,'signal'))
+                stack.enter_context(patch.object(signal,'SIGKILL',9,create=True))
+                stack.enter_context(patch.object(supervisor.os,'killpg',create=True))
+                stack.enter_context(patch.object(supervisor,'urlopen',side_effect=OSError))
+                stack.enter_context(patch.object(supervisor.time,'sleep'))
+                ready=stack.enter_context(patch.object(supervisor,'services_ready',return_value=True))
+                out=io.StringIO()
+                with contextlib.redirect_stdout(out):self.assertEqual(supervisor.main(),7)
+                self.assertEqual(lab.poll.call_count,3)
+                self.assertEqual(comfy.poll.call_count,3)
+                self.assertEqual(ready.called,installer_status==0)
+                self.assertEqual('TEMPLATE READY' in out.getvalue(),installer_status==0)
+                self.assertEqual('WORKFLOW INCOMPLETE' in out.getvalue(),installer_status!=0)
+
 if __name__=='__main__':unittest.main(verbosity=2)
 
